@@ -1,4 +1,4 @@
-package com.rugid.account.core.dto;
+package com.rugid.account.dto.output;
 
 import java.util.Date;
 
