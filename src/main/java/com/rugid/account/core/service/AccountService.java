@@ -35,6 +35,7 @@ public class AccountService implements GetAccountInfoEntityUseCase, ChangeAccoun
 
     private final AccountPersistenceAdapter accountPersistenceAdapter;
     private final GRPCAdapter grpcAdapter;
+    private final AccountEventPublisher accountEventPublisher;
 
     @Override
     @Transactional
@@ -117,6 +118,9 @@ public class AccountService implements GetAccountInfoEntityUseCase, ChangeAccoun
         }
 
         accountPersistenceAdapter.save(account);
+
+        // Отправляем событие об обновлении
+        accountEventPublisher.publishAccountUpdated(account);
     }
 
 
@@ -163,12 +167,12 @@ public class AccountService implements GetAccountInfoEntityUseCase, ChangeAccoun
 
     @Override
     public List<AccountResponse> getAll() {
-        return accountPersistenceAdapter.getAll().stream().map(AccountResponse::create).collect(Collectors.toList());
+        return accountPersistenceAdapter.getAll().stream().map(AccountResponse::create).toList();
     }
 
     @Override
     public List<AccountResponse> getAllByIds(List<Long> ids) {
-        return accountPersistenceAdapter.getAllByIds(ids).stream().map(AccountResponse::create).collect(Collectors.toList());
+        return accountPersistenceAdapter.getAllByIds(ids).stream().map(AccountResponse::create).toList();
     }
 
     @Override
@@ -184,6 +188,9 @@ public class AccountService implements GetAccountInfoEntityUseCase, ChangeAccoun
     @Override
     @Transactional
     public void deleteById(Long id) {
+        // Сначала отправляем событие об удалении
+        accountEventPublisher.publishAccountDeleted(id);
+
         accountPersistenceAdapter.delete(id);
     }
 

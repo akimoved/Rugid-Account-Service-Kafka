@@ -26,9 +26,9 @@ public class AccountAuthenticationService implements CreateAccountUseCase {
 
     private final AccountPersistenceAdapter accountPersistenceAdapter;
     private final AuthenticationManager authenticationManager;
-//    private final AccountOutputManager accountOutputManager;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
+    private final AccountEventPublisher accountEventPublisher;
 
     @Override
     @Transactional
@@ -47,6 +47,9 @@ public class AccountAuthenticationService implements CreateAccountUseCase {
                     .status(Status.ENABLED)
                     .authority(Authority.valueOf(authDetails.role())).build();
             accountPersistenceAdapter.save(account);
+
+            // Отправляем событие о создании
+            accountEventPublisher.publishAccountCreated(account);
         } else {
             throw new RegistrationException("account with this id " + authDetails.id() + " already exists");
         }
