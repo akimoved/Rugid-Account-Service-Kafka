@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option java_package = "com.rugid.account";
+option java_multiple_files = true;
+
+message ImageDeleteRequest {
+  string url = 1;
+}
+
+message ImageDeleteResponse {}
+
+service GrpcService {
+  rpc delete(ImageDeleteRequest) returns (ImageDeleteResponse);
+}

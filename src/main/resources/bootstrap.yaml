@@ -1,0 +1,12 @@
+#spring:
+#  application:
+#    name: gateway-server
+##  cloud:
+##    config:
+##      uri: http://localhost:8888
+#
+##spring:
+##  datasource:
+##    url: jdbc:postgresql://postgres:5432/account
+#  kafka:
+#    bootstrap-servers: "kafka:9092"
